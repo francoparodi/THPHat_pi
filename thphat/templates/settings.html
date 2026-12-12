@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% macro field(f) %}
+{% if f.type == "BooleanField" %}
+<div class="form-check mb-3">
+  {{ f(class="form-check-input") }}
+  {{ f.label(class="form-check-label") }}
+</div>
+{% else %}
+<div class="mb-3">
+  {{ f.label(class="form-label") }}
+  {{ f(class=("form-select" if f.type == "SelectField" else "form-control") ~ (" is-invalid" if f.errors else ""), **kwargs) }}
+  {% for error in f.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="row">
+  <form method="post" class="col-md-6" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.temperature_unit) }}
+    {{ field(form.read_interval_seconds, min=1, max=1800) }}
+    {{ field(form.min_delta_celsius, step=0.1) }}
+    {{ field(form.temperature_offset, step=0.1) }}
+    {{ field(form.humidity_offset, step=1) }}
+    {{ field(form.pressure_offset, step=1) }}
+    {{ field(form.history_limit, min=0) }}
+    {{ field(form.show_last_update) }}
+    {{ form.submit(class="btn btn-primary") }}
+    <a class="btn btn-link" href="{{ url_for('views.index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

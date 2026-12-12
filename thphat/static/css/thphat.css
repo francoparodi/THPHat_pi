@@ -1,0 +1,74 @@
+:root {
+  --main-color: deepskyblue;
+  --temperature-color: #ff4d4d;
+  --humidity-color: #4d7cff;
+  --pressure-color: #71e632;
+  --icon-filter: invert(50%) sepia(99%) saturate(1536%) hue-rotate(161deg) brightness(103%) contrast(108%);
+}
+
+main,
+.navbar .container {
+  max-width: 900px;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--main-color);
+}
+
+.logo {
+  height: 40px;
+}
+
+.clock,
+.simulated {
+  color: var(--main-color);
+}
+
+.simulated {
+  font-size: 0.75rem;
+}
+
+.icon {
+  height: 22px;
+  filter: var(--icon-filter);
+}
+
+.value {
+  font-size: 2rem;
+}
+
+.unit {
+  font-size: 0.875rem;
+}
+
+.temperature {
+  color: var(--temperature-color);
+}
+
+.humidity {
+  color: var(--humidity-color);
+}
+
+.pressure {
+  color: var(--pressure-color);
+}
+
+.chart {
+  min-height: 360px;
+}
+
+.blink {
+  animation: blink 1s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}

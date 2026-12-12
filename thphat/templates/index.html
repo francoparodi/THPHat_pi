@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="row text-center mb-3" aria-label="Current readings">
+  <div class="col reading temperature">
+    <img src="{{ url_for('static', filename='img/temperature.svg') }}" class="icon" alt="Temperature">
+    <span id="temperature" class="value">--</span>
+    <span class="unit">{{ settings.temperature_unit.symbol }}</span>
+  </div>
+  <div class="col reading humidity">
+    <img src="{{ url_for('static', filename='img/humidity.svg') }}" class="icon" alt="Humidity">
+    <span id="humidity" class="value">--</span>
+    <span class="unit">%</span>
+  </div>
+  <div class="col reading pressure">
+    <img src="{{ url_for('static', filename='img/pressure.svg') }}" class="icon" alt="Pressure">
+    <span id="pressure" class="value">--</span>
+    <span class="unit">hPa</span>
+  </div>
+</section>
+
+{% if settings.show_last_update %}
+<p class="text-center text-body-secondary small">Last update: <span id="last-update">--</span></p>
+{% endif %}
+
+<div id="chart" class="chart" role="img" aria-label="Readings over time"
+     data-temperature-unit="{{ settings.temperature_unit.symbol }}"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+{% endblock %}

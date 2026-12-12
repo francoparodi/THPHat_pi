@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thphat-pi"
+version = "1.0.0"
+description = "Temperature, humidity and pressure dashboard for the Raspberry Pi Sense HAT."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Franco Parodi" }]
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0",
+    "Flask-SocketIO>=5.3",
+    "simple-websocket>=1.0",
+    "Flask-SQLAlchemy>=3.1",
+    "Flask-WTF>=1.2",
+    "WTForms>=3.3",
+]
+
+[project.optional-dependencies]
+pi = ["sense-hat>=2.6", "gunicorn>=22"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "pre-commit>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/francoparodi/THPHat_pi"
+
+[tool.setuptools]
+packages = ["thphat"]
+
+[tool.setuptools.package-data]
+thphat = ["templates/*.html", "static/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixtures requested only for their side effects look like unused arguments.
+"tests/**" = ["ARG001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["thphat"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

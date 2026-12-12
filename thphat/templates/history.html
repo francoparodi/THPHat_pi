@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0 me-auto">History</h1>
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('views.history_csv') }}">Download CSV</a>
+  <form method="post" action="{{ url_for('views.clear_history') }}"
+        onsubmit="return confirm('Delete the whole history?');">
+    {{ form.hidden_tag() }}
+    <button type="submit" class="btn btn-outline-danger btn-sm" {{ "disabled" if not total }}>Clear</button>
+  </form>
+</div>
+
+{% if settings.history_limit == 0 %}
+<div class="alert alert-info">The history is disabled. Set a limit in the <a href="{{ url_for('views.settings') }}">settings</a>.</div>
+{% endif %}
+
+{% if total > page_size %}
+<p class="text-body-secondary small">Showing the latest {{ page_size }} of {{ total }} measurements; the CSV contains all of them.</p>
+{% endif %}
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th scope="col">Time</th>
+      <th scope="col">Temperature</th>
+      <th scope="col">Humidity</th>
+      <th scope="col">Pressure</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in entries %}
+    <tr>
+      <td>{{ entry.timestamp.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+      <td>{{ to_display(entry.temperature_celsius, settings.temperature_unit) }} {{ settings.temperature_unit.symbol }}</td>
+      <td>{{ entry.humidity }} %</td>
+      <td>{{ entry.pressure_hpa }} hPa</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center text-body-secondary">No measurements yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,7 +1,7 @@
 # THPHat Pi
 
 [![CI](https://github.com/francoparodi/THPHat_pi/actions/workflows/ci.yml/badge.svg)](https://github.com/francoparodi/THPHat_pi/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A web dashboard for the **T**emperature, **H**umidity and **P**ressure sensors
@@ -44,7 +44,7 @@ Sense HAT ─► Sensor.read() ─► Monitor.sample() ─┬─► models.recor
 
 ## Getting started
 
-Requires Python 3.10 or later. On the Raspberry Pi, enable I²C with
+Requires Python 3.11 or later. On the Raspberry Pi, enable I²C with
 `sudo raspi-config` (Interface Options → I2C).
 
 ```sh
